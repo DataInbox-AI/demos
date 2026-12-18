@@ -3,62 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Probeer openbare DataInbox-demo's en bekijk voorbeeldcontracten en uitleg over producttemplates.">
+  <meta name="description" content="Probeer een DataInbox-browsersimulatie en ontdek experimentele producttemplates, met heldere grenzen en voorbeelden.">
   <meta property="og:title" content="DataInbox-demo's en templates">
   <meta property="og:description" content="Interactieve voorbeelden van eigen bedrijfsservices, besluiten en gecontroleerde overdracht.">
   <title>Demo's en templates · DataInbox</title>
   <link rel="canonical" href="https://datainbox-ai.github.io/demos/nl/">
   <link rel="alternate" hreflang="en" href="../">
+  <link rel="icon" type="image/png" href="../assets/datainbox-logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://datainbox-ai.github.io/demos/assets/datainbox-logo.png">
+  <meta property="og:image:alt" content="DataInbox logo">
+  <meta name="twitter:card" content="summary">
+  <script type="module" src="../gallery.js"></script>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <a class="skip" href="#main">Naar inhoud</a>
   <header class="header">
     <nav class="topbar wrap" aria-label="Hoofdnavigatie">
-      <a class="brand" href="./">DataInbox</a>
-      <div class="nav"><a href="#demos">Demo's</a><a href="templates/">Templates</a><a href="https://github.com/DataInbox-AI/demos">GitHub</a><a href="https://datainbox.ai/nl/">Website</a><a class="language" lang="en" href="../">English</a></div>
+      <a class="brand" href="./"><span class="brand-mark"><img src="../assets/datainbox-logo.png" alt="" width="64" height="64"></span><span>DataInbox</span></a>
+      <div class="nav"><a href="#gallery">Galerij</a><a href="templates/">Templates</a><a href="https://github.com/DataInbox-AI/demos">GitHub</a><a href="https://datainbox.ai/nl/">Website</a><a class="language" lang="en" href="../">English</a></div>
     </nav>
-    <div class="hero"><div class="wrap">
-      <span class="eyebrow">Openbare voorbeelden</span>
-      <h1>Maak uw bedrijfskennis bruikbaar voor mensen en agents.</h1>
-      <p>Bekijk hoe een eigen bedrijfsservice actuele feiten controleert, een besluit voorbereidt en uitzonderingen bij de juiste collega brengt. Probeer een scenario en bekijk daarna het voorbeeldcontract.</p>
-      <div class="hero-actions"><a class="button light" href="quote-demo/">Probeer de demo →</a><a class="button secondary" href="templates/">Bekijk templates</a></div>
-    </div></div>
   </header>
   <main id="main">
-    <section class="section wrap" id="demos" aria-labelledby="demo-title">
-      <h2 id="demo-title">Interactieve demo's</h2>
-      <p class="muted">Verander de invoer en bekijk het beslispad. Alle waarden zijn fictief; de berekening blijft in uw browser.</p>
-      <div class="grid"><article class="card">
-        <span class="badge">Browsersimulatie</span>
-        <h3>Van offerteaanvraag naar leverbelofte</h3>
-        <p>Verkoop ontvangt een aanvraag voor stoelen. Verander het aantal, de voorraad en de voorgestelde korting. Bekijk wanneer planning of een verkoopmanager moet beslissen voordat de klant een toezegging krijgt.</p>
-        <a class="link" href="quote-demo/">Open de demo →</a>
-      </article></div>
-    </section>
-    <section class="section wrap" aria-labelledby="pattern-title">
-      <h2 id="pattern-title">Wat het voorbeeld zichtbaar maakt</h2>
-      <div class="steps">
-        <div class="step"><strong>1 · Behoud uw servicelogica</strong><p>Uw bedrijf bepaalt de feiten, regels en beslisgrens. Een provider wordt geen eigenaar van het bedrijfsproces.</p></div>
-        <div class="step"><strong>2 · Laat uitzonderingen beoordelen</strong><p>Ontbrekende voorraad of een bijzondere korting gaat naar iemand die bevoegd is om te besluiten.</p></div>
-        <div class="step"><strong>3 · Bewaar de onderbouwing</strong><p>Een echte implementatie kan de aanvraag, feiten, besluiten en goedkeuring in DataInbox verbinden voor latere uitleg.</p></div>
-      </div>
-    </section>
-    <section class="section wrap" aria-labelledby="template-title">
-      <h2 id="template-title">Templates met een duidelijke status</h2>
-      <p class="lead muted">Download een illustratief contract of bekijk hoe DataInbox-workspacetemplates en de servercatalogus bij een echte implementatie passen.</p>
-      <div class="grid">
-        <article class="card"><span class="badge">Openbaar voorbeeld</span><h3>Contract voor een offertebesluit</h3><p>Een JSON-schema en fictieve voorbeeldgegevens voor een kleine bedrijfsservice. Pas de structuur aan uw domein aan; dit is geen importeerbare DataInbox-configuratie.</p><a class="link" href="templates/">Bekijk het voorbeeld →</a></article>
-        <article class="card"><span class="badge outline">Productuitleg</span><h3>Sales en Service Workspace</h3><p>Lees hoe herbruikbare workspaces worden ingericht rond uw bronnen, mensen, regels en controlemomenten. Beschikbaarheid wordt per organisatie getoetst.</p><a class="link" href="templates/">Bekijk de voorwaarden →</a></article>
-      </div>
-    </section>
-    <section class="section wrap" aria-labelledby="next-title">
-      <h2 id="next-title">Welke service laten we hierna zien?</h2>
-      <p class="muted">Noem een terugkerend besluit, de proceseigenaar en de uitzondering die beoordeling vraagt. Plaats geen klantinformatie in openbare issues.</p>
-      <div class="actions"><a class="button" href="https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml">Stel een demo voor →</a><a class="button secondary" href="https://datainbox.ai/contact">Bespreek uw eigen situatie</a></div>
-    </section>
-    <section class="section wrap" aria-label="Grenzen van de demo"><div class="notice"><p><strong>Wat werkt hier live?</strong> Alleen de browserinteractie. Deze demo roept geen AI-model of DataInbox-API aan, verstuurt geen klantgegevens en voert geen productieactie uit.</p></div></section>
-  </main>
+  <section class="section wrap gallery-intro"><span class="eyebrow">DataInbox-galerij</span><h1>Ontdek wat uw eigen bedrijfsservice kan doen.</h1><p class="lead muted">Probeer een interactief voorbeeld en bekijk herbruikbare startpunten voor uw eigen proces. Elke kaart laat zien wat u nu kunt bekijken en welke inrichting nog nodig is.</p></section>
+  <section class="wrap featured" aria-labelledby="featured-title"><div><span class="badge">Uitgelichte demo · browsersimulatie</span><h2 id="featured-title">Van offerteaanvraag naar leverbelofte</h2><p>Verander aantal, voorraad en korting. Bekijk wanneer verkoop, planning of een manager moet beoordelen voordat een klant een toezegging krijgt.</p><a class="button" href="quote-demo/">Probeer de demo</a></div><div class="feature-preview" aria-label="Voorbeeld van een fictieve offerte"><span class="preview-label">Fictieve offerte · 001</span><strong>Beoordeling leverbelofte</strong><dl><div><dt>Aangevraagd</dt><dd>40 stuks</dd></div><div><dt>Nu beschikbaar</dt><dd>32 stuks</dd></div><div><dt>Te beoordelen door</dt><dd>Planning</dd></div></dl><span class="preview-status">Nog geen toezegging</span></div></section>
+  <section class="section wrap" id="gallery" aria-labelledby="gallery-title"><div class="gallery-heading"><h2 id="gallery-title">Demo's en templates</h2><a class="link" href="templates/">Hoe templates werken</a></div><p class="muted">De demo rekent in uw browser. De producttemplates zijn experimentele voorbeelden uit de DataInbox-bibliotheek en worden per organisatie getoetst.</p>
+  <div class="gallery-controls"><label for="gallery-search">Zoek in de galerij<input id="gallery-search" type="search" placeholder="Bijvoorbeeld webchat of offerte"></label><label for="gallery-category">Soort<select id="gallery-category"><option value="all">Alles</option><option value="demo">Interactieve demo</option><option value="template">Producttemplates</option><option value="example">Openbare contracten</option></select></label></div>
+  <div class="gallery-grid" data-gallery data-search="gallery-search" data-category="gallery-category" data-empty="gallery-empty">
+  <a class="gallery-card" data-category="demo" href="quote-demo/"><div class="card-top"><span class="card-icon" aria-hidden="true">01</span><div><h3>Offerte en leverbelofte</h3><p class="category">Verkoop · besluit</p></div></div><p class="summary">Verander fictieve gegevens en volg de beoordeling van voorraad en korting.</p><span class="status">Interactieve browsersimulatie</span><span class="link">Open de demo</span></a>
+  <a class="gallery-card" data-category="template" href="templates/#contact"><div class="card-top"><img src="../assets/template-icons/contact.jpg" alt="" width="46" height="46"><div><h3>Contact Form Inbox</h3><p class="category">Formulieraanvragen</p></div></div><p class="summary">Controleer formulieraanvragen, bewaar geldige aanvragen bij elkaar en maak zichtbaar wat moet worden aangevuld.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+<a class="gallery-card" data-category="template" href="templates/#feedback"><div class="card-top"><img src="../assets/template-icons/feedback.jpg" alt="" width="46" height="46"><div><h3>Customer Feedback Triage</h3><p class="category">Klantenservice</p></div></div><p class="summary">Verzamel feedback, deel die in volgens een beperkte beoordeelde indeling en bereid interne opvolging voor zonder automatische antwoorden.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+<a class="gallery-card" data-category="template" href="templates/#webchat"><div class="card-top"><img src="../assets/template-icons/webchat.jpg" alt="" width="46" height="46"><div><h3>Native Website Chat</h3><p class="category">Klantenservice</p></div></div><p class="summary">Beantwoord websitevragen via DataInbox-webchat met een expliciet gekozen kennis-Inbox.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+<a class="gallery-card" data-category="template" href="templates/#webhook"><div class="card-top"><img src="../assets/template-icons/webhook.jpg" alt="" width="46" height="46"><div><h3>Webhook Event Explorer</h3><p class="category">Analyse</p></div></div><p class="summary">Leg JSON-webhookmeldingen vast en toon hun aantal. Dit is geen bezoekers- of sessieanalyse.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+<a class="gallery-card" data-category="template" href="templates/#chatwoot"><div class="card-top"><img src="../assets/template-icons/chatwoot.jpg" alt="" width="46" height="46"><div><h3>Chatwoot Webchat Agent</h3><p class="category">Klantenservice</p></div></div><p class="summary">Bewaar Chatwoot-gesprekken bij elkaar, genereer een modelantwoord en verstuur het via een toegestane koppeling.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+<a class="gallery-card" data-category="template" href="templates/#consent"><div class="card-top"><img src="../assets/template-icons/consent.jpg" alt="" width="46" height="46"><div><h3>Website Consent Monitor</h3><p class="category">Monitoring</p></div></div><p class="summary">Configureer websites en optionele dagelijkse toestemmingscontroles en bekijk welke controles zijn uitgevoerd.</p><span class="status">Experimentele producttemplate</span><span class="link">Bekijk template</span></a>
+  <a class="gallery-card" data-category="example" href="templates/#quote-contract"><div class="card-top"><span class="card-icon" aria-hidden="true">{ }</span><div><h3>Contract voor een offertebesluit</h3><p class="category">Openbaar voorbeeld</p></div></div><p class="summary">JSON-schema en fictieve gegevens voor een beslisservice; geen importeerbare Inbox-configuratie.</p><span class="status">Downloadbaar ontwerpvoorbeeld</span><span class="link">Bekijk het contract</span></a>
+  </div><p class="empty-state" id="gallery-empty" hidden>Geen voorbeelden gevonden. Probeer een andere zoekterm of categorie.</p></section>
+  <section class="section wrap" aria-labelledby="ownership-title"><h2 id="ownership-title">Uw kennis blijft uw bedrijfsasset.</h2><div class="steps"><div class="step"><strong>Definieer de service</strong><p>Beschrijf de feiten, regels en uitkomst die uw team nodig heeft.</p></div><div class="step"><strong>Beoordeel uitzonderingen</strong><p>Laat een bevoegde collega beslissen waar een regel of bron tekortschiet.</p></div><div class="step"><strong>Behoud onderbouwing</strong><p>Een echte DataInbox-inrichting kan aanvraag, besluit en resultaat verbinden. Dat is in deze demo niet aangesloten.</p></div></div></section>
+  <section class="section wrap"><div class="notice"><p><strong>Wat werkt hier live?</strong> Alleen de browserinteractie. De demo roept geen AI-model of DataInbox-API aan en voert geen productieactie uit. Producttemplates moeten in uw omgeving worden geconfigureerd en getoetst.</p></div><div class="actions"><a class="button" href="https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml">Stel een demo voor</a><a class="button secondary" href="https://datainbox.ai/nl/contact/">Bespreek uw situatie</a></div></section>
+</main>
   <footer class="footer"><div class="wrap"><span>DataInbox · Openbare voorbeelden</span><a href="https://datainbox.ai/nl/agent-runtime">Hoe Agent Runtime past</a></div></footer>
 </body>
 </html>

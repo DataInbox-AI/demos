@@ -7,16 +7,20 @@
   <title>From quote request to delivery promise · DataInbox demo</title>
   <link rel="canonical" href="https://datainbox-ai.github.io/demos/quote-demo/">
   <link rel="alternate" hreflang="nl" href="../nl/quote-demo/">
+  <link rel="icon" type="image/png" href="../assets/datainbox-logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://datainbox-ai.github.io/demos/assets/datainbox-logo.png">
+  <meta property="og:image:alt" content="DataInbox logo">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../style.css">
   <script type="module" src="demo.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header"><nav class="topbar wrap" aria-label="Main navigation"><a class="brand" href="../">DataInbox</a><div class="nav"><a class="back" href="../">← All demos</a><a href="../templates/">Templates</a><a class="language" lang="nl" href="../nl/quote-demo/">Nederlands</a></div></nav></header>
+  <header class="header"><nav class="topbar wrap" aria-label="Main navigation"><a class="brand" href="../"><span class="brand-mark"><img src="../assets/datainbox-logo.png" alt="" width="64" height="64"></span><span>DataInbox</span></a><div class="nav"><a class="back" href="../">← Gallery</a><a href="../templates/">Templates</a><a class="language" lang="nl" href="../nl/quote-demo/">Nederlands</a></div></nav></header>
   <main class="wrap section" id="main">
-    <span class="eyebrow" style="background:#071d39">Fictional sales scenario</span>
-    <h1>From quote request to delivery promise</h1>
-    <p class="lead muted">A customer asks for a quote for chairs. The sales team needs stock and discount checks before making a promise. Change the inputs to see when planning or a sales manager must review the proposal.</p>
+    <div class="demo-heading"><span class="badge">Interactive demo · synthetic data</span><h1>From quote request to delivery promise</h1><p class="lead muted">A customer asks for a quote for chairs. The sales team needs stock and discount checks before making a promise. Change the inputs to see when planning or a sales manager must review the proposal.</p></div>
+    <h2 class="subheading">What you can inspect here</h2><ul class="detail-list"><li>Change the request, stock and discount.</li><li>See which exception needs a review.</li><li>Inspect the public example contract.</li></ul>
     <form class="panel" id="quote-form">
       <div class="form-grid">
         <label class="field" for="requested">Quantity requested<input id="requested" name="requested" type="number" min="1" max="1000" step="1" value="40" required></label>
