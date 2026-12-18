@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Illustrative quote delivery decision",
+  "description": "Example contract for a company-owned service. It is not a DataInbox Inbox configuration or a deployed integration.",
+  "type": "object",
+  "required": ["request", "facts", "proposal", "decision"],
+  "properties": {
+    "request": {
+      "type": "object",
+      "required": ["requestId", "item", "quantity"],
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1 },
+        "item": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "facts": {
+      "type": "object",
+      "required": ["availableNow", "inventoryCheckedAt"],
+      "properties": {
+        "availableNow": { "type": "integer", "minimum": 0 },
+        "inventoryCheckedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "required": ["discountPercent"],
+      "properties": {
+        "discountPercent": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["status", "needsPlanning", "needsSalesApproval", "customerPromiseReady", "explanation"],
+      "properties": {
+        "status": { "enum": ["review_required", "ready_for_final_check"] },
+        "needsPlanning": { "type": "boolean" },
+        "needsSalesApproval": { "type": "boolean" },
+        "customerPromiseReady": { "type": "boolean" },
+        "explanation": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

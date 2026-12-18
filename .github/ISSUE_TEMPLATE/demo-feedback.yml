@@ -1,0 +1,28 @@
+name: Report a demo problem
+description: Help improve an existing public example.
+title: "Demo feedback: "
+labels: [demo-feedback]
+body:
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Which page?
+      options:
+        - Demo index
+        - Quote to delivery promise
+        - Template guide
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include the steps and browser if relevant. Use fictional data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

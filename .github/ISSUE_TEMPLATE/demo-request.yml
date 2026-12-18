@@ -1,0 +1,30 @@
+name: Suggest a demo
+description: Propose a synthetic, public business-service scenario.
+title: "Demo idea: "
+labels: [demo-idea]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a fictional example. Do not include customer data, credentials or private endpoints."
+  - type: input
+    id: problem
+    attributes:
+      label: Business problem
+      description: What recurring request or decision should the demo make visible?
+      placeholder: "A sales team must check stock before promising a delivery date"
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Process owner
+      placeholder: "Sales operations"
+    validations:
+      required: true
+  - type: textarea
+    id: flow
+    attributes:
+      label: Facts, decision and handoff
+      description: Which facts are needed, which rule matters, and who reviews an exception?
+    validations:
+      required: true

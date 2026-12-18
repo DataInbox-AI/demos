@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactief, fictief DataInbox-voorbeeld: controleer een offerteaanvraag voor een leverbelofte.">
+  <title>Van offerteaanvraag naar leverbelofte · DataInbox-demo</title>
+  <link rel="alternate" hreflang="en" href="../../quote-demo/">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="module" src="../../quote-demo/demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Naar inhoud</a>
+  <header class="header"><nav class="topbar wrap" aria-label="Hoofdnavigatie"><a class="brand" href="../">DataInbox</a><div class="nav"><a class="back" href="../">← Alle demo's</a><a href="../templates/">Templates</a><a class="language" lang="en" href="../../quote-demo/">English</a></div></nav></header>
+  <main class="wrap section" id="main">
+    <span class="eyebrow" style="background:#071d39">Fictief verkoopvoorbeeld</span>
+    <h1>Van offerteaanvraag naar leverbelofte</h1>
+    <p class="lead muted">Een klant vraagt een offerte voor stoelen. Verkoop heeft een voorraad- en kortingscontrole nodig voor een toezegging. Verander de invoer en bekijk wanneer planning of een verkoopmanager moet beoordelen.</p>
+    <form class="panel" id="quote-form">
+      <div class="form-grid">
+        <label class="field" for="requested">Gevraagd aantal<input id="requested" name="requested" type="number" min="1" max="1000" step="1" value="40" required></label>
+        <label class="field" for="available">Direct op voorraad<input id="available" name="available" type="number" min="0" max="1000" step="1" value="32" required></label>
+        <label class="field" for="discount">Voorgestelde korting (%)<input id="discount" name="discount" type="number" min="0" max="100" step="1" value="8" required></label>
+      </div>
+      <div class="actions"><button class="button" type="submit">Bekijk het voorstel</button><button class="button secondary" id="reset" type="button">Herstel voorbeeld</button></div>
+    </form>
+    <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+      <h2 id="result-title">Wat gebeurt er?</h2>
+      <p>Vul een aanvraag in en bekijk de voorgestelde stappen.</p>
+    </section>
+    <p class="muted small">Deze berekening draait in uw browser. De kortingsgrens van 10% is fictief. Er worden geen echte prijzen, voorraad of leverdatums opgehaald en er gaat niets naar DataInbox.</p>
+    <a class="button secondary" href="../../templates/quote-decision.schema.json">Bekijk het voorbeeldcontract</a>
+  </main>
+  <footer class="footer"><div class="wrap"><span>DataInbox · Browsersimulatie</span><a href="https://datainbox.ai/nl/agent-runtime">Hoe Agent Runtime past</a></div></footer>
+</body>
+</html>

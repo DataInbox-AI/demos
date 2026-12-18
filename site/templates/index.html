@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore public DataInbox example contracts and the boundaries of product workspace and server-side Inbox templates.">
+  <title>Template guide · DataInbox demos</title>
+  <link rel="alternate" hreflang="nl" href="../nl/templates/">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><nav class="topbar wrap" aria-label="Main navigation"><a class="brand" href="../">DataInbox</a><div class="nav"><a href="../">Demos</a><a href="./" aria-current="page">Templates</a><a href="https://github.com/DataInbox-AI/demos">GitHub</a><a class="language" lang="nl" href="../nl/templates/">Nederlands</a></div></nav></header>
+  <main id="main">
+    <section class="section wrap">
+      <span class="eyebrow" style="background:#071d39">Template guide</span>
+      <h1>Start from a pattern. Keep control of your service.</h1>
+      <p class="lead muted">A template can save repeated design work. It still needs your sources, rules, authority and evidence. These three categories have different levels of availability.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Downloadable public example</span>
+          <h2>Quote decision contract</h2>
+          <p>Inspect a small input and decision contract with synthetic values. It illustrates the handoff from sales to planning or a sales manager. Adapt the fields and rules for your own company.</p>
+          <ul class="resource-list">
+            <li><a class="link" href="quote-decision.schema.json">Open JSON Schema →</a><span>Structure for the request, facts, proposal and decision.</span></li>
+            <li><a class="link" href="quote-decision.example.json">Open synthetic fixture →</a><span>One request with a stock shortage and review result.</span></li>
+            <li><a class="link" href="../quote-demo/">Try the matching demo →</a><span>The browser uses a fictional rule, not a connected Inbox.</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge outline">Product overview</span>
+          <h2>Sales and Service Workspace</h2>
+          <p>DataInbox explains reusable workspace starting points for sales and service. Service Triage shows how incoming messages, permitted context, response preparation and human review fit together. The implementation and access must be checked for each organisation; no production template is downloadable from this repository.</p>
+          <a class="link" href="https://datainbox.ai/solutions/company-workspace#service-triage-template">Explore Company Workspace →</a>
+        </article>
+        <article class="card">
+          <span class="badge outline">Server-side catalog</span>
+          <h2>Inbox templates</h2>
+          <p>The DataInbox CLI can inspect a server's template catalog, validate inputs, expand a template and preview an application. Entries and maturity depend on the target environment. A public schema file here does not establish a catalog entry or grant permission to apply one.</p>
+          <a class="link" href="https://datainbox.ai/developers">Read the developer start →</a>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">From example to a real pilot</h2>
+      <div class="steps">
+        <div class="step"><strong>Define the decision</strong><p>Name the process owner, the outcome and the exception that needs human authority.</p></div>
+        <div class="step"><strong>Connect permitted facts</strong><p>Choose the approved sources, current state, access scope and cost boundary.</p></div>
+        <div class="step"><strong>Review before action</strong><p>Validate the configuration, inspect the difference and dry-run the result before a guarded release.</p></div>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="request-title">
+      <h2 id="request-title">What example would help your team?</h2>
+      <p class="muted">Request a public template pattern using fictional details, or discuss your own implementation privately.</p>
+      <div class="actions"><a class="button" href="https://github.com/DataInbox-AI/demos/issues/new?template=template-request.yml">Request a template example →</a><a class="button secondary" href="https://datainbox.ai/contact">Discuss a pilot</a></div>
+    </section>
+    <section class="section wrap" aria-label="Template boundaries"><div class="notice"><p><strong>Public example ≠ product configuration.</strong> The downloadable contract is a design example. It does not activate a workflow, attach a source, grant access or prove availability on your Inbox.</p></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>DataInbox · Templates</span><a href="https://github.com/DataInbox-AI/demos">View the source on GitHub</a></div></footer>
+</body>
+</html>

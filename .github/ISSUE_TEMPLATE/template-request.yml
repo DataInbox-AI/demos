@@ -1,0 +1,22 @@
+name: Request a template example
+description: Suggest a reusable public contract or fixture.
+title: "Template idea: "
+labels: [template-idea]
+body:
+  - type: markdown
+    attributes:
+      value: "Please describe the pattern with synthetic data only. Public examples do not grant access or activate DataInbox actions."
+  - type: input
+    id: outcome
+    attributes:
+      label: Desired business outcome
+      placeholder: "A reviewable service-triage proposal"
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Inputs, output and review point
+      description: What should the example define, and where must a person decide?
+    validations:
+      required: true

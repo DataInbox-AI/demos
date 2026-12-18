@@ -1,0 +1,21 @@
+{
+  "request": {
+    "requestId": "SYNTHETIC-QUOTE-001",
+    "item": "chair",
+    "quantity": 40
+  },
+  "facts": {
+    "availableNow": 32,
+    "inventoryCheckedAt": "2026-12-18T08:00:00Z"
+  },
+  "proposal": {
+    "discountPercent": 8
+  },
+  "decision": {
+    "status": "review_required",
+    "needsPlanning": true,
+    "needsSalesApproval": false,
+    "customerPromiseReady": false,
+    "explanation": "Eight chairs are not in stock. Planning must check availability before a delivery date can be promised."
+  }
+}

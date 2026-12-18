@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try DataInbox's public business-service demos and explore reusable example contracts and product template guides.">
+  <meta property="og:title" content="DataInbox demos and templates">
+  <meta property="og:description" content="Interactive, transparent examples of company-owned services, decisions and governed handoffs.">
+  <title>Demos and templates · DataInbox</title>
+  <link rel="alternate" hreflang="nl" href="nl/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="topbar wrap" aria-label="Main navigation">
+      <a class="brand" href="./">DataInbox</a>
+      <div class="nav"><a href="#demos">Demos</a><a href="templates/">Templates</a><a href="https://github.com/DataInbox-AI/demos">GitHub</a><a href="https://datainbox.ai/">Website</a><a class="language" lang="nl" href="nl/">Nederlands</a></div>
+    </nav>
+    <div class="hero"><div class="wrap">
+      <span class="eyebrow">Public examples</span>
+      <h1>Make your business knowledge useful to people and agents.</h1>
+      <p>Explore how a company-owned service checks current facts, prepares a decision and hands exceptions to the right person. Try a scenario, then inspect the example contract behind it.</p>
+      <div class="hero-actions"><a class="button light" href="quote-demo/">Try the demo →</a><a class="button secondary" href="templates/">Explore templates</a></div>
+    </div></div>
+  </header>
+  <main id="main">
+    <section class="section wrap" id="demos" aria-labelledby="demo-title">
+      <h2 id="demo-title">Interactive demos</h2>
+      <p class="muted">Change the inputs and see the decision path. Every value is fictional and the calculation stays in your browser.</p>
+      <div class="grid"><article class="card">
+        <span class="badge">Browser simulation</span>
+        <h3>From quote request to delivery promise</h3>
+        <p>Sales receives a request for chairs. Change the quantity, available stock and proposed discount. See when planning or a sales manager must review the proposal before a customer promise is made.</p>
+        <a class="link" href="quote-demo/">Open the demo →</a>
+      </article></div>
+    </section>
+    <section class="section wrap" aria-labelledby="pattern-title">
+      <h2 id="pattern-title">What the example makes visible</h2>
+      <div class="steps">
+        <div class="step"><strong>1 · Keep your service logic</strong><p>The company defines the facts, rule and decision boundary. A provider does not become the owner of the business process.</p></div>
+        <div class="step"><strong>2 · Review the exception</strong><p>A missing stock position or exceptional discount goes to a person with the authority to decide.</p></div>
+        <div class="step"><strong>3 · Preserve the evidence</strong><p>A real implementation can connect the request, facts, decision and approval in DataInbox for later explanation.</p></div>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="template-title">
+      <h2 id="template-title">Templates with clear maturity</h2>
+      <p class="lead muted">Download an illustrative contract, or see how DataInbox workspace templates and the server-side Inbox catalog relate to a real implementation.</p>
+      <div class="grid">
+        <article class="card"><span class="badge">Public example</span><h3>Quote decision contract</h3><p>A JSON Schema and synthetic fixture for a small business service. Adapt the structure for your own domain; it is not an importable DataInbox configuration.</p><a class="link" href="templates/">View the example →</a></article>
+        <article class="card"><span class="badge outline">Product overview</span><h3>Sales and Service Workspace</h3><p>Learn how reusable workspaces can be configured around your sources, people, rules and review points. Availability is checked for each organisation.</p><a class="link" href="templates/">Understand the boundaries →</a></article>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="next-title">
+      <h2 id="next-title">Which service should we show next?</h2>
+      <p class="muted">Suggest a recurring decision, its process owner and the exception that needs human review. Keep customer information out of public issues.</p>
+      <div class="actions"><a class="button" href="https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml">Suggest a demo →</a><a class="button secondary" href="https://datainbox.ai/contact">Discuss your own case</a></div>
+    </section>
+    <section class="section wrap" aria-label="Demo limits"><div class="notice"><p><strong>What is live here?</strong> Only the browser interaction. This demo makes no AI or DataInbox API call, sends no customer data and performs no production action.</p></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>DataInbox · Public examples</span><a href="https://datainbox.ai/agent-runtime">How Agent Runtime fits</a></div></footer>
+</body>
+</html>

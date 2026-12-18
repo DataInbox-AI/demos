@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive, synthetic DataInbox example: review a quote request before promising a delivery date.">
+  <title>From quote request to delivery promise · DataInbox demo</title>
+  <link rel="alternate" hreflang="nl" href="../nl/quote-demo/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><nav class="topbar wrap" aria-label="Main navigation"><a class="brand" href="../">DataInbox</a><div class="nav"><a class="back" href="../">← All demos</a><a href="../templates/">Templates</a><a class="language" lang="nl" href="../nl/quote-demo/">Nederlands</a></div></nav></header>
+  <main class="wrap section" id="main">
+    <span class="eyebrow" style="background:#071d39">Fictional sales scenario</span>
+    <h1>From quote request to delivery promise</h1>
+    <p class="lead muted">A customer asks for a quote for chairs. The sales team needs stock and discount checks before making a promise. Change the inputs to see when planning or a sales manager must review the proposal.</p>
+    <form class="panel" id="quote-form">
+      <div class="form-grid">
+        <label class="field" for="requested">Quantity requested<input id="requested" name="requested" type="number" min="1" max="1000" step="1" value="40" required></label>
+        <label class="field" for="available">Available now<input id="available" name="available" type="number" min="0" max="1000" step="1" value="32" required></label>
+        <label class="field" for="discount">Proposed discount (%)<input id="discount" name="discount" type="number" min="0" max="100" step="1" value="8" required></label>
+      </div>
+      <div class="actions"><button class="button" type="submit">Review the proposal</button><button class="button secondary" id="reset" type="button">Reset example</button></div>
+    </form>
+    <section class="panel result" id="result" aria-live="polite" aria-labelledby="result-title">
+      <h2 id="result-title">What happens next?</h2>
+      <p>Enter a request and review the proposed steps.</p>
+    </section>
+    <p class="muted small">This calculation runs in your browser. The 10% discount limit is fictional. No live price, inventory or delivery date is retrieved, and nothing is sent to DataInbox.</p>
+    <a class="button secondary" href="../templates/quote-decision.schema.json">Inspect the example contract</a>
+  </main>
+  <footer class="footer"><div class="wrap"><span>DataInbox · Browser simulation</span><a href="https://datainbox.ai/agent-runtime">How Agent Runtime fits</a></div></footer>
+</body>
+</html>
