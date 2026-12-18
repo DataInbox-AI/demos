@@ -1,22 +1,137 @@
-for (const gallery of document.querySelectorAll('[data-gallery]')) {
-  const search = document.getElementById(gallery.dataset.search);
-  const category = document.getElementById(gallery.dataset.category);
-  const cards = [...gallery.querySelectorAll('[data-category]')];
-  const empty = document.getElementById(gallery.dataset.empty);
+const main = document.querySelector("main");
+const shade = document.querySelector("#shade");
+const compact = matchMedia("(max-width: 1199px)");
+const mobile = matchMedia("(max-width: 830px)");
+const panels = [...document.querySelectorAll(".rail")];
+const toggle = panel => document.querySelector('[aria-controls="' + panel.id + '"]');
+let drawer;
 
-  const update = () => {
-    const query = search.value.trim().toLocaleLowerCase();
-    const selected = category.value;
-    let visible = 0;
+function syncPanels() {
+  main.inert = !!drawer;
+  document.querySelector(".skip").inert = !!drawer;
+  shade.hidden = !drawer;
+  for (const panel of panels) {
+    panel.inert = !!drawer && panel !== drawer;
+    panel.classList.toggle("open", panel === drawer);
+    toggle(panel).setAttribute("aria-expanded", String(panel === drawer ||
+      (panel.id === "nav" ? !mobile.matches : !compact.matches && !document.body.classList.contains("guide-off"))));
+  }
+}
+
+function dismiss() {
+  const panel = drawer;
+  drawer = null;
+  syncPanels();
+  if (panel) toggle(panel).focus();
+}
+for (const panel of panels) {
+  toggle(panel).addEventListener("click", () => {
+    if (compact.matches) drawer = panel;
+    else document.body.classList.remove("guide-off");
+    syncPanels();
+    panel.querySelector("[data-close]").focus();
+  });
+  panel.querySelector("[data-close]").addEventListener("click", () => {
+    if (drawer) return dismiss();
+    document.body.classList.add("guide-off");
+    syncPanels();
+    toggle(panel).focus();
+  });
+  panel.addEventListener("click", event => {
+    if (drawer && event.target.closest("a")) dismiss();
+  });
+}
+shade.addEventListener("click", dismiss);
+document.addEventListener("keydown", event => {
+  if (drawer && event.key === "Escape") dismiss();
+});
+for (const breakpoint of [compact, mobile]) breakpoint.addEventListener("change", dismiss);
+syncPanels();
+
+const form = document.querySelector(".filters");
+const gallery = document.querySelector("#gallery");
+const search = form.elements.q;
+const category = form.elements.category;
+const cards = [...document.querySelectorAll(".card")];
+const details = [...document.querySelectorAll(".detail")];
+const home = document.querySelector('[data-tab="discover"]');
+const language = document.querySelector(".language");
+const alternate = language.href;
+
+if (gallery) {
+  const count = document.querySelector("#count");
+  const suffix = count.textContent.slice(1);
+  const empty = document.querySelector("#empty");
+  const featured = document.querySelector(".featured");
+  const params = new URLSearchParams(location.search);
+  search.value = params.get("q") || "";
+  category.value = params.get("category") || "";
+  if (category.selectedIndex < 0) category.value = "";
+
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
     for (const card of cards) {
-      const matches = (selected === 'all' || card.dataset.category === selected)
-        && card.textContent.toLocaleLowerCase().includes(query);
-      card.hidden = !matches;
-      if (matches) visible += 1;
+      card.hidden = (category.value && card.dataset.category !== category.value) ||
+        !card.textContent.toLowerCase().includes(query);
+      if (!card.hidden) matches++;
     }
-    empty.hidden = visible !== 0;
-  };
+    featured.hidden = !!(query || category.value);
+    empty.hidden = matches > 0;
+    count.textContent = matches + suffix;
+  }
 
-  search.addEventListener('input', update);
-  category.addEventListener('change', update);
+  let previous;
+  let scroll = 0;
+  function show({ keepFocus = false } = {}) {
+    const id = location.hash.slice(1);
+    const current = details.find(item => item.id === id);
+    if (!previous && current) scroll = main.scrollTop;
+    for (const item of details) item.hidden = item !== current;
+    gallery.hidden = !!current;
+    const tab = id === "quote-contract" ? "contract" : "discover";
+    for (const link of document.querySelectorAll("[data-tab]")) {
+      if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    language.href = alternate + (current ? location.hash : "");
+    filter();
+    if (current) {
+      main.scrollTop = 0;
+      current.querySelector("h2").focus({preventScroll:true});
+    } else if (previous && !keepFocus) {
+      main.scrollTop = scroll;
+      const link = cards.find(card => !card.hidden && card.hash === "#" + previous.id);
+      (link || home).focus({preventScroll:true});
+    }
+    previous = current;
+  }
+  function browse() {
+    if (previous) {
+      history.replaceState(null, "", location.pathname + location.search);
+      show({ keepFocus: true });
+      main.scrollTop = 0;
+    }
+    filter();
+  }
+  form.addEventListener("submit", event => { event.preventDefault(); browse(); });
+  search.addEventListener("input", browse);
+  category.addEventListener("change", browse);
+  document.querySelector("#clear").addEventListener("click", () => {
+    search.value = category.value = "";
+    browse();
+    search.focus();
+  });
+  for (const link of document.querySelectorAll(".back")) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, "", location.pathname + location.search);
+      show();
+    });
+  }
+  window.addEventListener("hashchange", show);
+  show();
+} else {
+  category.addEventListener("change", () => form.requestSubmit());
 }

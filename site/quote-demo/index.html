@@ -14,14 +14,49 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../style.css">
   <script type="module" src="demo.js"></script>
+  <script defer src="../gallery.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header"><nav class="topbar wrap" aria-label="Main navigation"><a class="brand" href="../"><span class="brand-mark"><img src="../assets/datainbox-logo.png" alt="" width="64" height="64"></span><span>DataInbox</span></a><div class="nav"><a class="back" href="../">← Gallery</a><a href="../templates/">Templates</a><a class="language" lang="nl" href="../nl/quote-demo/">Nederlands</a></div></nav></header>
-  <main class="wrap section" id="main">
-    <div class="demo-heading"><span class="badge">Interactive demo · synthetic data</span><h1>From quote request to delivery promise</h1><p class="lead muted">A customer asks for a quote for chairs. The sales team needs stock and discount checks before making a promise. Change the inputs to see when planning or a sales manager must review the proposal.</p></div>
-    <h2 class="subheading">What you can inspect here</h2><ul class="detail-list"><li>Change the request, stock and discount.</li><li>See which exception needs a review.</li><li>Inspect the public example contract.</li></ul>
-    <form class="panel" id="quote-form">
+  <nav class="rail left" id="nav" aria-label="Navigation">
+    <header class="rail-head"><a class="brand" href="../"><span class="logo"><img src="../assets/datainbox-logo.png" alt=""></span><span>DataInbox<small>Public demos</small></span></a>
+    <button class="mobile" data-close aria-label="Close"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#X"/></svg></button></header>
+    <div class="rail-body">
+      <a class="active" href="../"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Library"/></svg>Library</a>
+      <h2>Inboxes</h2>
+      <a href="../templates/#contact"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Contact Form Inbox</span></a>
+      <a href="../templates/#feedback"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Customer Feedback Triage</span></a>
+      <a href="../templates/#webchat"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Native Website Chat</span></a>
+      <a href="../templates/#webhook"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Webhook Event Explorer</span></a>
+      <a href="../templates/#chatwoot"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Chatwoot Webchat Agent</span></a>
+      <a href="../templates/#consent"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Website Consent Monitor</span></a>
+      <h2>Resources</h2>
+      <a href="https://github.com/DataInbox-AI/demos"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Github"/></svg><span>GitHub</span></a>
+      <a href="https://datainbox.ai/"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Globe"/></svg><span>DataInbox.ai</span></a>
+    </div>
+    <footer><a class="language" lang="nl" href="../nl/quote-demo/"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Languages"/></svg>Nederlands</a></footer>
+  </nav>
+  <main id="main" tabindex="-1">
+    <header class="main-head">
+      <button class="mobile" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Menu"/></svg></button>
+      <h1>Library</h1>
+      <button aria-controls="help" aria-expanded="false" aria-label="Demo guide"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#PanelRightOpen"/></svg></button>
+    </header>
+    <div class="content">
+    <div class="toolbar">
+      <nav class="tabs" aria-label="Examples"><a href="../" data-tab="discover">Discover</a><a href="../quote-demo/" data-tab="quote" aria-current="page">Quote demo</a><a href="../templates/#quote-contract" data-tab="contract">Example contract</a></nav>
+      <form class="filters" role="search" action="../">
+        <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Search"/></svg><input type="search" name="q" placeholder="Search apps and templates" aria-label="Search apps and templates"></label>
+        <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ListFilter"/></svg><select name="category" aria-label="All categories"><option value="">All categories</option><option value="forms">Forms and leads</option><option value="support">Customer support</option><option value="analytics">Analytics</option><option value="monitoring">Monitoring</option></select><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronDown"/></svg></label>
+      </form>
+    </div>
+    <section class="detail" id="quote" aria-labelledby="quote-heading">
+      <a class="back" href="../"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ArrowLeft"/></svg>All apps and templates</a>
+      <div class="summary">
+        <div class="identity"><span class="tile"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#FileText"/></svg></span><div><h2 tabindex="-1" id="quote-heading">From quote request to delivery promise</h2>
+        <div class="meta">Sales <span>Browser simulation</span></div></div></div>
+        <p>A customer wants 40 chairs. Change the quantity, stock or discount to see when planning or a sales manager must review the quote.</p>
+      </div><form class="panel" id="quote-form">
       <div class="form-grid">
         <label class="field" for="requested">Quantity requested<input id="requested" name="requested" type="number" min="1" max="1000" step="1" value="40" required></label>
         <label class="field" for="available">Available now<input id="available" name="available" type="number" min="0" max="1000" step="1" value="32" required></label>
@@ -35,7 +70,18 @@
     </section>
     <p class="muted small">This calculation runs in your browser. The 10% discount limit is fictional. No live price, inventory or delivery date is retrieved, and nothing is sent to DataInbox.</p>
     <a class="button secondary" href="../templates/quote-decision.schema.json">Inspect the example contract</a>
+  </section>
+    </div>
   </main>
-  <footer class="footer"><div class="wrap"><span>DataInbox · Browser simulation</span><a href="https://datainbox.ai/agent-runtime">How Agent Runtime fits</a></div></footer>
+  <aside id="help" class="rail right" aria-label="Demo guide">
+    <header class="rail-head"><span class="bubble"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Bot"/></svg></span>Demo guide<button data-close aria-label="Close guide"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#PanelRightClose"/></svg></button></header>
+    <div class="rail-body"><h2>How can I help?</h2><div class="questions"><details><summary><span class="bubble"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#BookOpen"/></svg></span>Explore the templates<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></summary><p>Select a template to see its parts and setup notes. These experimental previews require configuration and testing in your own Inbox.</p><a href="https://datainbox.ai/inbox-examples/">Template library</a></details>
+      <details><summary><span class="bubble"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Workflow"/></svg></span>Understand Inbox basics<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></summary><p>An Inbox keeps the request, current facts, rules and decisions together. Your team determines what an agent may do and who reviews an exception.</p><a href="https://datainbox.ai/agent-runtime/">Agent Runtime</a></details>
+      <details><summary><span class="bubble"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ClipboardCheck"/></svg></span>Check before going live<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></summary><p>Select permitted sources, assign a reviewer and test exceptions. Check external actions and expected costs before enabling a connection.</p><a href="https://datainbox.ai/contact/">Discuss a pilot</a></details>
+      <details><summary><span class="bubble"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#FlaskConical"/></svg></span>Test a rule safely<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></summary><p>Try a discount above 10% in the quote demo. The calculation uses fictional data in your browser without contacting AI or an Inbox.</p><a href="../quote-demo/">Quote demo</a></details></div></div>
+    <footer><a href="https://github.com/DataInbox-AI/demos/discussions"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#MessageSquareText"/></svg><span>Ask on GitHub</span></a>
+    <a href="https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#FlaskConical"/></svg><span>Suggest a demo</span></a></footer>
+  </aside>
+  <div id="shade" hidden></div>
 </body>
 </html>
