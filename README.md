@@ -27,6 +27,6 @@ Run `python3 -m http.server 8000 --directory site` from this repository and open
 
 ## Help shape the next example
 
-[Suggest a demo](https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml), [request a template example](https://github.com/DataInbox-AI/demos/issues/new?template=template-request.yml), or [report a problem](https://github.com/DataInbox-AI/demos/issues/new?template=demo-feedback.yml). Describe the business decision and the process owner; do not post customer records, credentials or private configuration. For an organisation-specific pilot, [contact DataInbox](https://datainbox.ai/contact).
+[Suggest a demo](https://github.com/DataInbox-AI/demos/issues/new?template=demo-request.yml), [request a template example](https://github.com/DataInbox-AI/demos/issues/new?template=template-request.yml), [ask a public question](https://github.com/DataInbox-AI/demos/discussions), or [report a problem](https://github.com/DataInbox-AI/demos/issues/new?template=demo-feedback.yml). Describe the business decision and the process owner; do not post customer records, credentials or private configuration. For an organisation-specific pilot, [contact DataInbox](https://datainbox.ai/contact).
 
 Contributions to these synthetic examples are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The example code is MIT licensed. The DataInbox name and brand are not licensed for third-party endorsement.
