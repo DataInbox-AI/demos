@@ -29,8 +29,8 @@ body {
 }
 [hidden] { display: none !important }
 a { color: inherit; text-decoration: none }
-button, select, input { font: inherit; background: transparent; color: inherit; border: 0; padding: 0 }
-button, select, summary { cursor: pointer }
+button, input { font: inherit; background: transparent; color: inherit; border: 0; padding: 0 }
+button, summary { cursor: pointer }
 button, .icon, .bubble, .tile, .button { display: inline-flex; align-items: center; justify-content: center; flex: none }
 .icon { width: 1.15rem; height: 1.15rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
 button { min-width: 2.5rem; min-height: 2.5rem; border-radius: .5rem; color: var(--secondary) }
@@ -99,12 +99,9 @@ footer { margin-top: auto; padding: .55rem; border-top: 1px solid var(--divider)
 .tabs a[aria-current] { background: white; color: var(--ink); box-shadow: 0 1px 5px #1729430b }
 .filters { min-width: 0; gap: .5rem; width: min(100%,32.25rem) }
 .filters label { position: relative; min-width: 0; flex: 1 }
-.filters label:last-child { flex: 0 0 11.75rem }
 .filters .icon { position: absolute; left: .65rem; color: var(--secondary); pointer-events: none; width: 1.3rem; height: 1.3rem }
-.filters .icon:last-child { left: auto; right: .6rem; width: 1.2rem }
-input, select { min-width: 0; width: 100%; padding: 0 .625rem; height: 2rem; border-radius: .5rem; border: 1px solid #cdd7e3; background: white }
-.filters input, select { appearance: none; padding-left: 2.2rem }
-select { padding-right: 1.7rem }
+input { min-width: 0; width: 100%; padding: 0 .625rem; height: 2rem; border-radius: .5rem; border: 1px solid #cdd7e3; background: white }
+.filters input { appearance: none; padding-left: 2.2rem }
 input::placeholder { color: var(--secondary); opacity: 1 }
 .featured {
   display: grid;
@@ -121,19 +118,29 @@ input::placeholder { color: var(--secondary); opacity: 1 }
 .tile, .app-icon { width: 2.75rem; height: 2.75rem; border-radius: 26%; flex: none; box-shadow: 0 2px 4px #17294312 }
 .tile { background: linear-gradient(145deg,#59adff,#004bcc); box-shadow: inset 1px 1px 2px #ffffff50,0 3px 6px #17294310; color: white }
 .tile .icon { width: 54%; height: 54%; stroke-width: 2 }
-.featured .tile { transform: rotate(-6deg); width: 7rem; height: 7rem; justify-self: center }
+.featured .tile { width: 7rem; height: 7rem; justify-self: center }
 .button { font-weight: 500; color: white; background: var(--blue); padding: .45rem .8rem; border-radius: .5rem; min-height: 2.15rem; text-align: center }
 .button:hover { background: #085694 }
 .featured .button { margin-top: 1.25rem; min-height: 2.25rem; padding-inline: 1rem; border-radius: .625rem; background: #10172b }
 .featured:hover .button { background: #243457 }
 .list-head { justify-content: space-between; gap: .5rem; margin: 1.5rem 0 .75rem }
 .cards, .parts, .form-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem }
+.choices, .sources { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .75rem }
+.choices button { min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--divider); font-weight: 500 }
+.choices button[aria-pressed="true"] { color: white; background: var(--blue); border-color: var(--blue) }
+.example { margin-block: 1.25rem; border-bottom: 1px solid var(--divider) }
+.example p, .example small { margin-top: .5rem; line-height: 1.6 }
+.example output { display: block; font-weight: 600; line-height: 1.6 }
+.example pre { padding: 1rem; border-radius: .75rem; background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem }
+.example .source { background: #172943; color: white }
+.sources { gap: .35rem 1.2rem }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); text-decoration: underline }
 .card { padding: 1rem; border: 1px solid var(--divider); border-radius: 1.25rem; min-width: 0 }
 .card:hover { border-color: #9ab8da; background: var(--soft) }
 .identity { gap: .75rem }
 .identity div { min-width: 0 }
 .card h3 { line-height: 1.32; overflow-wrap: anywhere }
-.card p { color: var(--secondary); margin-top: .75rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.43 }
+.card p { color: var(--secondary); margin-top: .75rem; line-height: 1.43 }
 .back { font-size: .75rem; font-weight: 500; width: fit-content; min-height: 1.8rem; margin-bottom: 1rem }
 .summary { padding: 1.75rem; border-radius: 1.25rem; background: var(--soft) }
 .summary .app-icon, .summary .tile { width: 4rem; height: 4rem }
@@ -185,8 +192,8 @@ body.guide-off { grid-template-columns: 15vw minmax(0,1fr) }
   .tabs { width: 100%; flex-wrap: wrap }
   .tabs a { flex: 1; padding-inline: .35rem; font-size: .82rem; display: grid; place-items: center; overflow-wrap: anywhere }
   .filters { flex-direction: column }
-  .filters label, .filters label:last-child { flex: auto; width: 100% }
-  input, select { font-size: 16px }
+  .filters label { flex: auto; width: 100% }
+  input { font-size: 16px }
   .list-head h2 { font-size: .95rem }
 }
 
@@ -207,10 +214,9 @@ body.guide-off { grid-template-columns: 15vw minmax(0,1fr) }
   .content { padding-inline: .875rem }
 }
 @media (pointer:coarse), (max-width:830px) {
-  button, .back, .button, .tabs a, input, select, .left .rail-body a, footer a, .notes summary { min-height: 44px }
+  button, .back, .button, .tabs a, input, .left .rail-body a, footer a, .notes summary { min-height: 44px }
   button { min-width: 44px }
   .tabs a { display: grid; place-items: center }
-  .card p { -webkit-line-clamp: unset }
 }
 @media (max-width: 390px) {
   .tabs a { font-size: .79rem; padding-inline: .18rem; flex: auto }

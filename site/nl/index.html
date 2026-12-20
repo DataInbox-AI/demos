@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Probeer een DataInbox-browsersimulatie en ontdek experimentele producttemplates, met heldere grenzen en voorbeelden.">
+  <meta name="description" content="Test JavaScript-regels voor webchat, dataverrijking en afletteren met fictieve gegevens. Ontdek experimentele DataInbox-templates en de Web Chat SDK.">
   <meta property="og:title" content="DataInbox-demo's en templates">
-  <meta property="og:description" content="Interactieve voorbeelden van eigen bedrijfsservices, besluiten en gecontroleerde overdracht.">
+  <meta property="og:description" content="Test JavaScript-regels voor webchat, dataverrijking en afletteren met fictieve gegevens. Ontdek experimentele DataInbox-templates en de Web Chat SDK.">
   <title>Demo's en templates · DataInbox</title>
   <link rel="canonical" href="https://datainbox-ai.github.io/demos/nl/">
   <link rel="alternate" hreflang="en" href="../">
@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../style.css">
   <script defer src="../gallery.js"></script>
+  <script type="module" src="../templates/preview.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Naar inhoud</a>
@@ -25,13 +26,13 @@
     <div class="rail-body">
       <a class="active" href="./"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Library"/></svg>Bibliotheek</a>
       <h2>Inboxen</h2>
+      <a href="#webchat"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Native Website Chat</span></a>
       <a href="#contact"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Contact Form Inbox</span></a>
       <a href="#feedback"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Customer Feedback Triage</span></a>
-      <a href="#webchat"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Native Website Chat</span></a>
       <a href="#webhook"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Webhook Event Explorer</span></a>
-      <a href="#chatwoot"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Chatwoot Webchat Agent</span></a>
       <a href="#consent"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Website Consent Monitor</span></a>
       <h2>Meer informatie</h2>
+      <a href="https://datainbox.ai/nl/developers#chat-sdk"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#BookOpen"/></svg><span>Web Chat SDK</span></a>
       <a href="https://github.com/DataInbox-AI/demos"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Github"/></svg><span>GitHub</span></a>
       <a href="https://datainbox.ai/nl/"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Globe"/></svg><span>DataInbox.ai</span></a>
     </div>
@@ -48,41 +49,43 @@
       <nav class="tabs" aria-label="Voorbeelden"><a href="./" data-tab="discover" aria-current="page">Ontdek</a><a href="./quote-demo/" data-tab="quote">Offertedemo</a><a href="#quote-contract" data-tab="contract">Voorbeeldcontract</a></nav>
       <form class="filters" role="search" action="./">
         <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Search"/></svg><input type="search" name="q" placeholder="Zoek apps en templates" aria-label="Zoek apps en templates"></label>
-        <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ListFilter"/></svg><select name="category" aria-label="Alle categorieën"><option value="">Alle categorieën</option><option value="forms">Formulieren</option><option value="support">Klantenservice</option><option value="analytics">Analyse</option><option value="monitoring">Monitoring</option></select><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronDown"/></svg></label>
       </form>
     </div>
     <section id="gallery" aria-labelledby="gallery-title">
-      <a class="featured" href="#contact">
-        <div><strong><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Library"/></svg>Uitgelichte app</strong>
-          <h2>Contact Form Inbox</h2><p>Bewaar geldige formulieraanvragen één keer, ook als het formulier dezelfde melding opnieuw verstuurt. Zie wat er ontbreekt. De template verstuurt zelf niets.</p>
-          <span class="button">Bekijk app</span>
-        </div><span class="tile"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Mail"/></svg></span>
+      <a class="featured" href="#webchat">
+        <div><strong>Native Website Chat</strong>
+          <h2>Bouw uw eigen webchat</h2><p>Gebruik de DataInbox Web Chat SDK voor uw interface en Native Website Chat voor de toegestane kennis. Test welke vragen de chat mag beantwoorden voordat u een kanaal koppelt.</p>
+          <span class="button">Test de beslisregels</span>
+        </div><img class="tile" alt="" src="../assets/template-icons/webchat.jpg">
       </a>
-      <div class="list-head"><h2 id="gallery-title">Apps en templates</h2><small role="status" id="count">6 beschikbaar</small></div>
+      <div class="list-head"><h2 id="gallery-title">Apps en templates</h2><small role="status" id="count">5 voorbeelden</small></div>
+      <div class="choices" id="categories" role="group" aria-label="Templates filteren">
+        <button type="button" data-filter="" aria-pressed="true">Alles</button>
+        <button type="button" data-filter="forms" aria-pressed="false">Formulieren</button>
+        <button type="button" data-filter="support" aria-pressed="false">Service</button>
+        <button type="button" data-filter="analytics" aria-pressed="false">Analyse</button>
+        <button type="button" data-filter="monitoring" aria-pressed="false">Monitoring</button>
+      </div>
       <div class="cards">
+        <a class="card" data-category="support" href="#webchat">
+          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h3>Native Website Chat</h3><small>Klantenservice</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
+          <p>Bouw een chat met de Web Chat SDK. Verwijs bij privévragen naar inloggen en bij uitzonderingen naar een medewerker.</p>
+        </a>
         <a class="card" data-category="forms" href="#contact">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/contact.jpg"><div><h3>Contact Form Inbox</h3><small>Formulieren en aanvragen</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Bewaar geldige formulieraanvragen één keer, ook als het formulier dezelfde melding opnieuw verstuurt. Zie wat er ontbreekt. De template verstuurt zelf niets.</p>
+          <p>Controleer aanvragen en herken duplicaten. Test dataverrijking met een vestigingsadres.</p>
         </a>
         <a class="card" data-category="support" href="#feedback">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/feedback.jpg"><div><h3>Customer Feedback Triage</h3><small>Klantenservice</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Verzamel feedback en deel die in volgens de categorieën van uw team. Medewerkers beoordelen de berichten intern. Er gaan geen antwoorden of meldingen uit.</p>
-        </a>
-        <a class="card" data-category="support" href="#webchat">
-          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h3>Native Website Chat</h3><small>Klantenservice</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Beantwoord vragen van bezoekers via de DataInbox-webchat met kennis uit een Inbox die u zelf kiest.</p>
+          <p>Verdeel feedback over interne werkbakken. Laat twijfelgevallen door een medewerker beoordelen.</p>
         </a>
         <a class="card" data-category="analytics" href="#webhook">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webhook.jpg"><div><h3>Webhook Event Explorer</h3><small>Analyse</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Bekijk binnenkomende JSON-berichten en volg het aantal gebeurtenissen in een grafiek. Herhaalde meldingen tellen één keer mee. De grafiek meet geen bezoekers of sessies.</p>
-        </a>
-        <a class="card" data-category="support" href="#chatwoot">
-          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/chatwoot.jpg"><div><h3>Chatwoot Webchat Agent</h3><small>Klantenservice</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Bundel Chatwoot-berichten per gesprek, laat een AI-model een antwoord maken en stuur dit terug naar Chatwoot.</p>
+          <p>Bekijk JSON-events en herken dubbele meldingen. Test reconciliatie met een betaling en een creditnota.</p>
         </a>
         <a class="card" data-category="monitoring" href="#consent">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/consent.jpg"><div><h3>Website Consent Monitor</h3><small>Monitoring</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Beheer toestemmingscontroles voor meerdere websites op één plek. Kies per website of u de controle dagelijks wilt uitvoeren.</p>
+          <p>Vergelijk een meting met de verwachte instelling en leg afwijkingen voor aan de beheerder.</p>
         </a>
       </div>
       <p id="empty" hidden>Geen templates gevonden. <button type="button" id="clear">Wis filters</button></p>
@@ -94,6 +97,19 @@
         <div class="meta">Formulieren en aanvragen &nbsp; Versie 1 <span>Experimenteel</span></div></div></div>
         <p>Bewaar geldige formulieraanvragen één keer, ook als het formulier dezelfde melding opnieuw verstuurt. Zie wat er ontbreekt. De template verstuurt zelf niets.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#contact">Bekijk op DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Welke vestiging vraagt een offerte aan?</h3>
+        <p>Breid het formulier uit met een bedrijfsregister via een toegestane API of MCP-tool. Stel alleen een vestiging voor als domein en postcode samen één adres opleveren. Laat het CRM tot de beoordeling ongewijzigd.</p>
+        <div data-example="contact" hidden>
+          <small>Dit JavaScript-voorbeeld draait lokaal met testdata, zonder verbinding met de SDK, AI of een Inbox.</small>
+          <div class="choices" role="group" aria-label="Testgeval"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript voor deze regel</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download regels</a><a download href="../templates/cases.mjs">Download testdata</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Lokaal draaien</a></div>
+      </section>
       <h3>Onderdelen</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Formulierbron</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Formuliercontrole</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Opgeslagen aanvraag</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Testgegevens</li></ul>
       <details class="notes"><summary>Inrichting</summary>
@@ -108,6 +124,19 @@
         <div class="meta">Klantenservice &nbsp; Versie 1 <span>Experimenteel</span></div></div></div>
         <p>Verzamel feedback en deel die in volgens de categorieën van uw team. Medewerkers beoordelen de berichten intern. Er gaan geen antwoorden of meldingen uit.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#feedback">Bekijk op DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Welk team beoordeelt het bericht?</h3>
+        <p>Gebruik uw eigen lijst met toegestane labels. Een bezorgklacht gaat naar logistiek. Gaat die ook over de factuur, dan kiest een medewerker het team. Er gaat geen antwoord uit.</p>
+        <div data-example="feedback" hidden>
+          <small>Dit JavaScript-voorbeeld draait lokaal met testdata, zonder verbinding met de SDK, AI of een Inbox.</small>
+          <div class="choices" role="group" aria-label="Testgeval"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript voor deze regel</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download regels</a><a download href="../templates/cases.mjs">Download testdata</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Lokaal draaien</a></div>
+      </section>
       <h3>Onderdelen</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Feedbackbron</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Invoercontrole</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Classificatie</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Opvolging van feedback</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Testgegevens</li></ul>
       <details class="notes"><summary>Inrichting</summary>
@@ -120,8 +149,21 @@
       <div class="summary">
         <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h2 tabindex="-1" id="webchat-heading">Native Website Chat</h2>
         <div class="meta">Klantenservice &nbsp; Versie 1 <span>Experimenteel</span></div></div></div>
-        <p>Beantwoord vragen van bezoekers via de DataInbox-webchat met kennis uit een Inbox die u zelf kiest.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#webchat">Bekijk op DataInbox.ai</a>
+        <p>Beantwoord vragen van bezoekers via de DataInbox-webchat met kennis uit een Inbox die u zelf kiest.</p><div class="actions"><a class="button" href="https://datainbox.ai/nl/developers#chat-sdk">Web Chat SDK installeren</a> <a class="button secondary" href="https://datainbox.ai/nl/inbox-examples/#webchat">Webchattemplate</a></div>
       </div>
+      <section class="example">
+        <h3>Wat mag een bezoeker vragen?</h3>
+        <p>Alleen de afhaaltijden zijn openbaar. Voor de orderstatus moet de klant inloggen. Een medewerker beslist of iemand anders de bestelling mag ophalen. Dwing die controles af op de server. Een publiek kanaaltoken identificeert de klant niet.</p>
+        <div data-example="webchat" hidden>
+          <small>Dit JavaScript-voorbeeld draait lokaal met testdata, zonder verbinding met de SDK, AI of een Inbox.</small>
+          <div class="choices" role="group" aria-label="Testgeval"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript voor deze regel</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download regels</a><a download href="../templates/cases.mjs">Download testdata</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Lokaal draaien</a></div>
+      </section>
       <h3>Onderdelen</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webchat</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Gespreksgeheugen</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Zoeken in kennisbronnen</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Publiek antwoord</li></ul>
       <details class="notes"><summary>Inrichting</summary>
@@ -136,25 +178,24 @@
         <div class="meta">Analyse &nbsp; Versie 1 <span>Experimenteel</span></div></div></div>
         <p>Bekijk binnenkomende JSON-berichten en volg het aantal gebeurtenissen in een grafiek. Herhaalde meldingen tellen één keer mee. De grafiek meet geen bezoekers of sessies.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#webhook">Bekijk op DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Kan Finance deze betaling afletteren?</h3>
+        <p>Verrijk een betaalmelding met boekhoudgegevens. De factuur is € 1.240 en de betaling € 1.200. Alleen een goedgekeurde creditnota van € 40 voor dezelfde factuur dekt het verschil. Bedragen staan in centen. Finance beoordeelt het voorstel.</p>
+        <div data-example="webhook" hidden>
+          <small>Dit JavaScript-voorbeeld draait lokaal met testdata, zonder verbinding met de SDK, AI of een Inbox.</small>
+          <div class="choices" role="group" aria-label="Testgeval"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript voor deze regel</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download regels</a><a download href="../templates/cases.mjs">Download testdata</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Lokaal draaien</a></div>
+      </section>
       <h3>Onderdelen</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webhookbron</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Invoercontrole</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Opgeslagen gebeurtenis</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Volumegrafiek</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Testgegevens</li></ul>
       <details class="notes"><summary>Inrichting</summary>
         <p>Controleer de bron, de unieke sleutel en het tijdstip. Speel een testbericht opnieuw af en vergelijk het totaal met het aantal unieke gebeurtenissen.</p><p>Voor gebruik richt u deze template in uw eigen omgeving in.</p>
         <a href="https://datainbox.ai/nl/contact/?template=webhook#discuss">Bespreek deze template</a>
-      </details>
-    </section>
-    <section class="detail" id="chatwoot" aria-labelledby="chatwoot-heading">
-      <a class="back" href="./"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ArrowLeft"/></svg>Alle apps en templates</a>
-      <div class="summary">
-        <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/chatwoot.jpg"><div><h2 tabindex="-1" id="chatwoot-heading">Chatwoot Webchat Agent</h2>
-        <div class="meta">Klantenservice &nbsp; Versie 1 <span>Experimenteel</span></div></div></div>
-        <p>Bundel Chatwoot-berichten per gesprek, laat een AI-model een antwoord maken en stuur dit terug naar Chatwoot.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#chatwoot">Bekijk op DataInbox.ai</a>
-      </div>
-      <h3>Onderdelen</h3>
-      <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Chatwoot-bron</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Gespreksgeheugen</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Modelinstructie</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Verzending via HTTP</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Testgegevens</li></ul>
-      <details class="notes"><summary>Inrichting</summary>
-        <p>Antwoorden verlaten de Inbox. Richt de toegang en doorsturing eerst in op een testkanaal. Controleer de modelkosten en voorkom dubbele antwoorden bij herhaalde verzending.</p><p>Voor gebruik richt u deze template in uw eigen omgeving in.</p>
-        <a href="https://datainbox.ai/nl/contact/?template=chatwoot#discuss">Bespreek deze template</a>
       </details>
     </section>
     <section class="detail" id="consent" aria-labelledby="consent-heading">
@@ -164,6 +205,19 @@
         <div class="meta">Monitoring &nbsp; Versie 3 <span>Experimenteel</span></div></div></div>
         <p>Beheer toestemmingscontroles voor meerdere websites op één plek. Kies per website of u de controle dagelijks wilt uitvoeren.</p><a class="button" href="https://datainbox.ai/nl/inbox-examples/#consent">Bekijk op DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Laadde een tag al vóór toestemming?</h3>
+        <p>Vergelijk de gemeten en verwachte status van een tag op deze site. Laat de sitebeheerder een afwijking onderzoeken. De meting geeft geen oordeel over naleving.</p>
+        <div data-example="consent" hidden>
+          <small>Dit JavaScript-voorbeeld draait lokaal met testdata, zonder verbinding met de SDK, AI of een Inbox.</small>
+          <div class="choices" role="group" aria-label="Testgeval"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript voor deze regel</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download regels</a><a download href="../templates/cases.mjs">Download testdata</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Lokaal draaien</a></div>
+      </section>
       <h3>Onderdelen</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Dashboard met controles</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Opgeslagen weergaven</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Waarschuwing bij ongeldige instellingen</li></ul>
       <details class="notes"><summary>Inrichting</summary>

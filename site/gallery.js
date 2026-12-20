@@ -51,7 +51,7 @@ syncPanels();
 const form = document.querySelector(".filters");
 const gallery = document.querySelector("#gallery");
 const search = form.elements.q;
-const category = form.elements.category;
+const categories = [...document.querySelectorAll("[data-filter]")];
 const cards = [...document.querySelectorAll(".card")];
 const details = [...document.querySelectorAll(".detail")];
 const home = document.querySelector('[data-tab="discover"]');
@@ -61,24 +61,32 @@ const alternate = language.href;
 if (gallery) {
   const count = document.querySelector("#count");
   const suffix = count.textContent.slice(1);
+  const singular = document.documentElement.lang === "nl" ? " voorbeeld" : " preview";
+  const searchable = cards.map(card => {
+    const detail = document.getElementById(card.hash.slice(1));
+    const description = [...detail.querySelectorAll(".summary p, .example h3, .example p, .parts")];
+    return [card, ...description].map(item => item.textContent).join(" ").toLowerCase();
+  });
   const empty = document.querySelector("#empty");
   const featured = document.querySelector(".featured");
   const params = new URLSearchParams(location.search);
   search.value = params.get("q") || "";
-  category.value = params.get("category") || "";
-  if (category.selectedIndex < 0) category.value = "";
+  let category = categories.find(button => button.dataset.filter === params.get("category"))?.dataset.filter || "";
 
   function filter() {
     const query = search.value.trim().toLowerCase();
+    for (const button of categories) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+    }
     let matches = 0;
-    for (const card of cards) {
-      card.hidden = (category.value && card.dataset.category !== category.value) ||
-        !card.textContent.toLowerCase().includes(query);
+    for (const [index, card] of cards.entries()) {
+      card.hidden = (category && card.dataset.category !== category) ||
+        !searchable[index].includes(query);
       if (!card.hidden) matches++;
     }
-    featured.hidden = !!(query || category.value);
+    featured.hidden = !!(query || category);
     empty.hidden = matches > 0;
-    count.textContent = matches + suffix;
+    count.textContent = matches + (matches === 1 ? singular : suffix);
   }
 
   let previous;
@@ -116,9 +124,14 @@ if (gallery) {
   }
   form.addEventListener("submit", event => { event.preventDefault(); browse(); });
   search.addEventListener("input", browse);
-  category.addEventListener("change", browse);
+  for (const button of categories) {
+    button.addEventListener("click", () => {
+      category = button.dataset.filter;
+      browse();
+    });
+  }
   document.querySelector("#clear").addEventListener("click", () => {
-    search.value = category.value = "";
+    search.value = category = "";
     browse();
     search.focus();
   });
@@ -132,6 +145,4 @@ if (gallery) {
   }
   window.addEventListener("hashchange", show);
   show();
-} else {
-  category.addEventListener("change", () => form.requestSubmit());
 }

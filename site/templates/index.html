@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore six experimental DataInbox product templates and a public example contract, with clear boundaries.">
+  <meta name="description" content="Test JavaScript rules for webchat, data enrichment and payment reconciliation with synthetic inputs. Explore experimental DataInbox templates and the Web Chat SDK.">
   <title>Template gallery · DataInbox demos</title>
   <link rel="canonical" href="https://datainbox-ai.github.io/demos/templates/">
   <link rel="alternate" hreflang="nl" href="../nl/templates/">
@@ -14,6 +14,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../style.css">
   <script defer src="../gallery.js"></script>
+  <script type="module" src="../templates/preview.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,13 +24,13 @@
     <div class="rail-body">
       <a class="active" href="../"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Library"/></svg>Library</a>
       <h2>Inboxes</h2>
+      <a href="./#webchat"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Native Website Chat</span></a>
       <a href="./#contact"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Contact Form Inbox</span></a>
       <a href="./#feedback"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Customer Feedback Triage</span></a>
-      <a href="./#webchat"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Native Website Chat</span></a>
       <a href="./#webhook"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Webhook Event Explorer</span></a>
-      <a href="./#chatwoot"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Chatwoot Webchat Agent</span></a>
       <a href="./#consent"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Inbox"/></svg><span>Website Consent Monitor</span></a>
       <h2>Resources</h2>
+      <a href="https://datainbox.ai/developers#chat-sdk"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#BookOpen"/></svg><span>Web Chat SDK</span></a>
       <a href="https://github.com/DataInbox-AI/demos"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Github"/></svg><span>GitHub</span></a>
       <a href="https://datainbox.ai/"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Globe"/></svg><span>DataInbox.ai</span></a>
     </div>
@@ -46,41 +47,43 @@
       <nav class="tabs" aria-label="Examples"><a href="../" data-tab="discover" aria-current="page">Discover</a><a href="../quote-demo/" data-tab="quote">Quote demo</a><a href="./#quote-contract" data-tab="contract">Example contract</a></nav>
       <form class="filters" role="search" action="../">
         <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Search"/></svg><input type="search" name="q" placeholder="Search apps and templates" aria-label="Search apps and templates"></label>
-        <label><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ListFilter"/></svg><select name="category" aria-label="All categories"><option value="">All categories</option><option value="forms">Forms and leads</option><option value="support">Customer support</option><option value="analytics">Analytics</option><option value="monitoring">Monitoring</option></select><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronDown"/></svg></label>
       </form>
     </div>
     <section id="gallery" aria-labelledby="gallery-title">
-      <a class="featured" href="./#contact">
-        <div><strong><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Library"/></svg>Featured app</strong>
-          <h2>Contact Form Inbox</h2><p>Turn ordinary contact-form webhooks into a replay-safe inbox of valid submissions, with visible validation issues and no outbound actions.</p>
-          <span class="button">View app</span>
-        </div><span class="tile"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#Mail"/></svg></span>
+      <a class="featured" href="./#webchat">
+        <div><strong>Native Website Chat</strong>
+          <h2>Build your own webchat</h2><p>Use the DataInbox Web Chat SDK for your interface and Native Website Chat for approved knowledge. Test what a visitor can ask before you connect a channel.</p>
+          <span class="button">Test the routing rules</span>
+        </div><img class="tile" alt="" src="../assets/template-icons/webchat.jpg">
       </a>
-      <div class="list-head"><h2 id="gallery-title">Apps and templates</h2><small role="status" id="count">6 available</small></div>
+      <div class="list-head"><h2 id="gallery-title">Apps and templates</h2><small role="status" id="count">5 previews</small></div>
+      <div class="choices" id="categories" role="group" aria-label="Filter templates">
+        <button type="button" data-filter="" aria-pressed="true">All</button>
+        <button type="button" data-filter="forms" aria-pressed="false">Forms</button>
+        <button type="button" data-filter="support" aria-pressed="false">Support</button>
+        <button type="button" data-filter="analytics" aria-pressed="false">Analytics</button>
+        <button type="button" data-filter="monitoring" aria-pressed="false">Monitoring</button>
+      </div>
       <div class="cards">
+        <a class="card" data-category="support" href="./#webchat">
+          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h3>Native Website Chat</h3><small>Customer support</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
+          <p>Build a chat UI with the Web Chat SDK. Route private questions to sign-in and exceptions to staff.</p>
+        </a>
         <a class="card" data-category="forms" href="./#contact">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/contact.jpg"><div><h3>Contact Form Inbox</h3><small>Forms and leads</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Turn ordinary contact-form webhooks into a replay-safe inbox of valid submissions, with visible validation issues and no outbound actions.</p>
+          <p>Validate form submissions and detect duplicates. Try data enrichment with a branch address.</p>
         </a>
         <a class="card" data-category="support" href="./#feedback">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/feedback.jpg"><div><h3>Customer Feedback Triage</h3><small>Customer support</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Collect customer feedback, classify it into a small reviewed label set, and keep an internal triage inbox without sending replies or notifications.</p>
-        </a>
-        <a class="card" data-category="support" href="./#webchat">
-          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h3>Native Website Chat</h3><small>Customer support</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Answer website questions through the native DataInbox webchat using an explicitly selected knowledge Inbox.</p>
+          <p>Route feedback to an internal queue. Keep ambiguous labels for staff review.</p>
         </a>
         <a class="card" data-category="analytics" href="./#webhook">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webhook.jpg"><div><h3>Webhook Event Explorer</h3><small>Analytics</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Capture generic JSON webhook events in a replay-safe activity stream with a simple volume chart. The chart counts events, not visitors or sessions.</p>
-        </a>
-        <a class="card" data-category="support" href="./#chatwoot">
-          <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/chatwoot.jpg"><div><h3>Chatwoot Webchat Agent</h3><small>Customer support</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Ingest Chatwoot webchat messages, store conversation threads, generate a model reply, and post it back to Chatwoot.</p>
+          <p>Inspect JSON events and detect replays. Try a payment reconciliation rule.</p>
         </a>
         <a class="card" data-category="monitoring" href="./#consent">
           <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/consent.jpg"><div><h3>Website Consent Monitor</h3><small>Monitoring</small></div><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ChevronRight"/></svg></div>
-          <p>Configure multiple websites and their optional daily schedules in one Consent Monitor installation.</p>
+          <p>Compare an observation with the expected setting and flag deviations for review.</p>
         </a>
       </div>
       <p id="empty" hidden>No matching templates. <button type="button" id="clear">Clear filters</button></p>
@@ -92,6 +95,19 @@
         <div class="meta">Forms and leads &nbsp; Version 1 <span>Experimental</span></div></div></div>
         <p>Turn ordinary contact-form webhooks into a replay-safe inbox of valid submissions, with visible validation issues and no outbound actions.</p><a class="button" href="https://datainbox.ai/inbox-examples/#contact">View on DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Which branch requested a quote?</h3>
+        <p>Extend the form with a directory lookup via an approved API or MCP tool. Propose a branch only when the domain and postcode identify one address. Leave the CRM unchanged for review.</p>
+        <div data-example="contact" hidden>
+          <small>Local JavaScript example with fictional data. No SDK, AI or Inbox calls.</small>
+          <div class="choices" role="group" aria-label="Test case"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript for this rule</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download rules</a><a download href="../templates/cases.mjs">Download inputs</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Run locally</a></div>
+      </section>
       <h3>What’s included</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Contact Form Source</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Contact Form Validation</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Contact Form Submission Record</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Simulator Fixture</li></ul>
       <details class="notes"><summary>Setup notes</summary>
@@ -106,6 +122,19 @@
         <div class="meta">Customer support &nbsp; Version 1 <span>Experimental</span></div></div></div>
         <p>Collect customer feedback, classify it into a small reviewed label set, and keep an internal triage inbox without sending replies or notifications.</p><a class="button" href="https://datainbox.ai/inbox-examples/#feedback">View on DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Which team should review the message?</h3>
+        <p>Use your own list of allowed labels. A delivery complaint goes to logistics. If billing is also involved, let a colleague assign the case. No reply is sent.</p>
+        <div data-example="feedback" hidden>
+          <small>Local JavaScript example with fictional data. No SDK, AI or Inbox calls.</small>
+          <div class="choices" role="group" aria-label="Test case"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript for this rule</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download rules</a><a download href="../templates/cases.mjs">Download inputs</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Run locally</a></div>
+      </section>
       <h3>What’s included</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Customer Feedback Source</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Customer Feedback Validation</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Customer Feedback Classifier</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Customer Feedback Triage Record</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Simulator Fixture</li></ul>
       <details class="notes"><summary>Setup notes</summary>
@@ -118,8 +147,21 @@
       <div class="summary">
         <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/webchat.jpg"><div><h2 tabindex="-1" id="webchat-heading">Native Website Chat</h2>
         <div class="meta">Customer support &nbsp; Version 1 <span>Experimental</span></div></div></div>
-        <p>Answer website questions through the native DataInbox webchat using an explicitly selected knowledge Inbox.</p><a class="button" href="https://datainbox.ai/inbox-examples/#webchat">View on DataInbox.ai</a>
+        <p>Answer website questions through the native DataInbox webchat using an explicitly selected knowledge Inbox.</p><div class="actions"><a class="button" href="https://datainbox.ai/developers#chat-sdk">Web Chat SDK setup</a> <a class="button secondary" href="https://datainbox.ai/inbox-examples/#webchat">Webchat template</a></div>
       </div>
+      <section class="example">
+        <h3>What can a visitor ask?</h3>
+        <p>Only the collection hours are public. Order status requires sign-in. A colleague decides whether someone else can collect the order. Enforce these checks on the server. A public channel token cannot authenticate a customer.</p>
+        <div data-example="webchat" hidden>
+          <small>Local JavaScript example with fictional data. No SDK, AI or Inbox calls.</small>
+          <div class="choices" role="group" aria-label="Test case"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript for this rule</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download rules</a><a download href="../templates/cases.mjs">Download inputs</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Run locally</a></div>
+      </section>
       <h3>What’s included</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Native Webchat</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Conversation Memory</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Knowledge Search</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Public Response</li></ul>
       <details class="notes"><summary>Setup notes</summary>
@@ -134,25 +176,24 @@
         <div class="meta">Analytics &nbsp; Version 1 <span>Experimental</span></div></div></div>
         <p>Capture generic JSON webhook events in a replay-safe activity stream with a simple volume chart. The chart counts events, not visitors or sessions.</p><a class="button" href="https://datainbox.ai/inbox-examples/#webhook">View on DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Can Finance match this payment?</h3>
+        <p>Extend a payment event with ledger data. The invoice is €1,240 and the payment is €1,200. Only an approved €40 credit for the same invoice closes the gap. Amounts are in cents. Finance reviews the proposal.</p>
+        <div data-example="webhook" hidden>
+          <small>Local JavaScript example with fictional data. No SDK, AI or Inbox calls.</small>
+          <div class="choices" role="group" aria-label="Test case"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript for this rule</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download rules</a><a download href="../templates/cases.mjs">Download inputs</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Run locally</a></div>
+      </section>
       <h3>What’s included</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webhook Event Source</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webhook Event Validation</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webhook Event Record</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Webhook Event Volume Chart</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Simulator Fixture</li></ul>
       <details class="notes"><summary>Setup notes</summary>
         <p>Check the source, event ID and timestamp. Replay a test message and compare the chart total with the number of unique events.</p><p>This preview requires a separate setup in your own environment.</p>
         <a href="https://datainbox.ai/contact/?template=webhook#discuss">Discuss this template</a>
-      </details>
-    </section>
-    <section class="detail" id="chatwoot" aria-labelledby="chatwoot-heading">
-      <a class="back" href="../"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#ArrowLeft"/></svg>All apps and templates</a>
-      <div class="summary">
-        <div class="identity"><img class="app-icon" alt="" width="44" height="44" src="../assets/template-icons/chatwoot.jpg"><div><h2 tabindex="-1" id="chatwoot-heading">Chatwoot Webchat Agent</h2>
-        <div class="meta">Customer support &nbsp; Version 1 <span>Experimental</span></div></div></div>
-        <p>Ingest Chatwoot webchat messages, store conversation threads, generate a model reply, and post it back to Chatwoot.</p><a class="button" href="https://datainbox.ai/inbox-examples/#chatwoot">View on DataInbox.ai</a>
-      </div>
-      <h3>What’s included</h3>
-      <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Chatwoot Source</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Conversation Memory</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>LLM Prompt</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>HTTP Forward Action</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Simulator Fixture</li></ul>
-      <details class="notes"><summary>Setup notes</summary>
-        <p>Replies leave the Inbox. Configure credentials and forwarding in a test channel first. Check model costs and prevent duplicate replies on retries.</p><p>This preview requires a separate setup in your own environment.</p>
-        <a href="https://datainbox.ai/contact/?template=chatwoot#discuss">Discuss this template</a>
       </details>
     </section>
     <section class="detail" id="consent" aria-labelledby="consent-heading">
@@ -162,6 +203,19 @@
         <div class="meta">Monitoring &nbsp; Version 3 <span>Experimental</span></div></div></div>
         <p>Configure multiple websites and their optional daily schedules in one Consent Monitor installation.</p><a class="button" href="https://datainbox.ai/inbox-examples/#consent">View on DataInbox.ai</a>
       </div>
+      <section class="example">
+        <h3>Did a tag load before consent?</h3>
+        <p>Compare the observed tag state with the expected state for this site. Route a mismatch to the site owner for investigation. This test cannot establish compliance.</p>
+        <div data-example="consent" hidden>
+          <small>Local JavaScript example with fictional data. No SDK, AI or Inbox calls.</small>
+          <div class="choices" role="group" aria-label="Test case"></div>
+          <output aria-atomic="true"></output>
+          <pre></pre>
+          <h3>JavaScript for this rule</h3>
+          <pre class="source"></pre>
+        </div>
+        <div class="sources"><a download href="../templates/rules.mjs">Download rules</a><a download href="../templates/cases.mjs">Download inputs</a><a href="https://github.com/DataInbox-AI/demos#run-the-examples">Run locally</a></div>
+      </section>
       <h3>What’s included</h3>
       <ul class="parts"><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Check Activity Dashboard</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Saved Check Views</li><li><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#CircleCheck"/></svg>Invalid Setup Alert</li></ul>
       <details class="notes"><summary>Setup notes</summary>
